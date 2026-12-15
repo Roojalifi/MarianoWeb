@@ -8,7 +8,7 @@ export function Contact() {
   return (
     <section id="contacto" className="relative bg-cream">
       <div className="mx-auto max-w-[680px] px-6 py-20 md:py-28">
-        <h2 className="reveal text-center font-display text-[40px] leading-none md:text-6xl">
+        <h2 className="reveal text-center font-display text-[36px] leading-none sm:text-[40px] md:text-6xl">
           Contame tu <span className="italic text-accent">situación.</span>
         </h2>
 

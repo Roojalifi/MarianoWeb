@@ -22,7 +22,7 @@ export function Intro() {
     const t = setTimeout(() => {
       document.body.style.overflow = "";
       setShow(false);
-    }, 3200);
+    }, 1900);
     return () => {
       clearTimeout(t);
       document.body.style.overflow = "";

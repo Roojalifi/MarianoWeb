@@ -62,7 +62,7 @@ export function Header() {
         </a>
 
         <div className="flex items-center gap-2 md:hidden">
-        <a href="#contacto" onClick={() => setOpen(false)} className="rounded-full bg-accent px-4 py-2.5 text-[12px] font-medium text-white">
+        <a href="#contacto" onClick={() => setOpen(false)} className="flex h-10 items-center rounded-full bg-accent px-4 text-[13px] font-medium text-white">
           Consultar
         </a>
         <button

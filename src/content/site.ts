@@ -93,3 +93,18 @@ export function whatsappUrl(message: string = site.contact.whatsappMessage) {
 }
 
 export const showPending = process.env.NEXT_PUBLIC_SHOW_PENDING === "1";
+
+/**
+ * Preguntas frecuentes. Las respuestas las tiene que escribir el Dr. Luciani.
+ * Una pregunta con answer: null NO se publica. La sección aparece sola cuando hay al menos una respondida.
+ */
+export const faqs: { q: string; answer: string | null }[] = [
+  { q: "¿La primera consulta tiene costo?", answer: null }, // PENDIENTE
+  { q: "¿Atendés de forma online o solo presencial?", answer: null }, // PENDIENTE
+  { q: "¿Qué tengo que llevar a la primera consulta?", answer: null }, // PENDIENTE
+  { q: "¿Cuánto puede tardar mi caso?", answer: null }, // PENDIENTE
+  { q: "¿Cómo se manejan los honorarios?", answer: null }, // PENDIENTE
+];
+
+/** Solo vista previa: muestra la sección de preguntas aunque falten respuestas. */
+export const showFaqDraft = process.env.NEXT_PUBLIC_SHOW_FAQ_DRAFT === "1";

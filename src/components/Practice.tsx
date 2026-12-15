@@ -32,7 +32,6 @@ export function Practice() {
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-white transition-transform duration-500 group-hover:rotate-6">
                       <AreaMotif id={a.id} className="h-8 w-8" />
                     </span>
-                    <span className={`font-display text-lg ${isOpen ? "text-olive/40" : "text-cream/35"}`}>0{i + 1}</span>
                   </div>
 
                   <h3 className="mt-auto pt-6 font-display md:pt-10 text-[30px] leading-[1.02] md:text-[32px]">{a.title}</h3>

@@ -1,14 +1,21 @@
 import Link from "next/link";
-import { site } from "@/content/site";
+import { site, whatsappUrl } from "@/content/site";
 
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-olive text-champagne">
       <div className="mx-auto max-w-[1200px] px-6 pt-14 md:px-12 md:pt-20">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-sm font-display text-[28px] leading-tight md:text-4xl">
-            Respaldo profesional, <span className="italic text-accent brightness-125">cerca tuyo.</span>
-          </p>
+          <div className="flex flex-col gap-2">
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="font-display text-[28px] leading-tight hover:text-accent md:text-4xl">
+              {site.contact.whatsappDisplay}
+            </a>
+            {site.contact.email && (
+              <a href={`mailto:${site.contact.email}`} className="font-display text-[22px] italic text-accent brightness-125 hover:brightness-150 md:text-2xl">
+                {site.contact.email}
+              </a>
+            )}
+          </div>
           <nav aria-label="Pie de página" className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-champagne/75">
             <a href="#contacto" className="hover:text-champagne">Contacto</a>
             <a href={site.contact.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-champagne">Instagram</a>
