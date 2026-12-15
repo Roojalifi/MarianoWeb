@@ -53,3 +53,10 @@ Antispam: campo trampa oculto, tiempo mínimo de 3 s y máximo 5 envíos cada 10
 ## Publicación
 Es una app Node.js: se puede publicar en Hostinger (Node.js), Vercel o similar.
 Variables de entorno: ver `.env.example`.
+
+### Vista en GitHub Pages
+
+Cada push a `main` publica el sitio en https://roojalifi.github.io/MarianoWeb/ con el workflow `.github/workflows/pages.yml`.
+Requisito único: en GitHub, **Settings → Pages → Source: GitHub Actions**.
+Como Pages no tiene servidor, ahí el formulario arma la consulta y abre WhatsApp con el mensaje escrito (no envía email).
+En un hosting con Node.js (Vercel, Hostinger) el formulario envía por email como siempre.

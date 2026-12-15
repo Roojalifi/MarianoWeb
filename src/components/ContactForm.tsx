@@ -9,6 +9,8 @@ type Errors = Partial<Record<Field, string>>;
 type Status = "idle" | "sending" | "sent" | "error";
 
 const isPreview = process.env.NEXT_PUBLIC_PREVIEW === "1";
+// En hosting estático (GitHub Pages) no hay servidor: la consulta se envía por WhatsApp.
+const viaWhatsApp = process.env.NEXT_PUBLIC_FORM_MODE === "whatsapp";
 
 const inputBase =
   "peer w-full border-0 border-b bg-transparent px-0 pb-3 pt-6 text-[16px] text-olive outline-none transition-colors placeholder:text-transparent focus:ring-0";
@@ -81,6 +83,15 @@ export function ContactForm() {
     try {
       if (isPreview) {
         await new Promise((res) => setTimeout(res, 900));
+      } else if (viaWhatsApp) {
+        const areaLabel = areas.find((a) => a.id === data.area)?.title ?? (data.area === "otra" ? "Otra" : data.area);
+        const text = [
+          `Hola Dr. Luciani, soy ${data.name}.`,
+          `Área: ${areaLabel}`,
+          data.message,
+          `Email: ${data.email}${data.phone ? ` · Tel: ${data.phone}` : ""}`,
+        ].join("\n");
+        window.open(whatsappUrl(text), "_blank", "noopener");
       } else {
         const res = await fetch("/api/contact", {
           method: "POST",
@@ -109,9 +120,11 @@ export function ContactForm() {
             <path d="m5 12.5 4.5 4.5L19 7.5" />
           </svg>
         </span>
-        <h3 className="mt-8 font-display text-3xl md:text-4xl">Recibí tu consulta.</h3>
+        <h3 className="mt-8 font-display text-3xl md:text-4xl">{viaWhatsApp ? "Abrimos WhatsApp." : "Recibí tu consulta."}</h3>
         <p className="mt-4 max-w-md text-[16px] leading-relaxed text-olive-soft">
-          Gracias por escribir. Voy a leer tu mensaje y responderte a la brevedad por correo o teléfono.
+          {viaWhatsApp
+            ? "Tu consulta quedó escrita en WhatsApp. Solo tenés que tocar Enviar para que me llegue."
+            : "Gracias por escribir. Voy a leer tu mensaje y responderte a la brevedad por correo o teléfono."}
         </p>
         {isPreview && (
           <p className="mt-4 text-[13px] text-olive-soft">Vista previa: este envío es una simulación y no se mandó ningún dato.</p>

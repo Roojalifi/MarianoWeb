@@ -4,6 +4,8 @@ import { site } from "@/content/site";
 import { Intro } from "@/components/Intro";
 import "./globals.css";
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 // Tipografía de títulos y detalles. Cravelo (Pandeka Studio) es paga: mientras no se licencie
 // usamos Instrument Serif, la alternativa gratuita más parecida. Para cambiarla ver README.
 const display = Instrument_Serif({
@@ -38,11 +40,11 @@ export const metadata: Metadata = {
     siteName: site.name,
     title,
     description: site.description,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: `${base}/og.jpg`, width: 1200, height: 630, alt: site.name }],
   },
-  twitter: { card: "summary_large_image", title, description: site.description, images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title, description: site.description, images: [`${base}/og.jpg`] },
   robots: { index: true, follow: true },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: `${base}/icon.svg` },
 };
 
 export const viewport: Viewport = { themeColor: "#e6d8c3", width: "device-width", initialScale: 1 };
