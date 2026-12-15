@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sitio web — Dr. Mariano Luciani
 
-## Getting Started
+Next.js 15 (App Router) · TypeScript · Tailwind CSS 4.
 
-First, run the development server:
+## Dirección visual (v2)
+- Fondo crema #F8F5EF con secciones en Champagne #E6D8C3 y Deep Olive #3E4A3F. Color de acento en `--accent` (latón #96722F) en `src/app/globals.css`.
+- Títulos y detalles: **Instrument Serif**, la alternativa gratuita más parecida a **Cravelo** (Pandeka Studio, fuente paga).
+  Para usar Cravelo: comprar la licencia web, copiar el `.woff2` a `src/fonts/` y en `src/app/layout.tsx` reemplazar
+  `Instrument_Serif(...)` por `localFont({ src: "../fonts/Cravelo.woff2", variable: "--font-display-face" })` (de `next/font/local`).
+- Texto: Inter.
+- Intro animada con el nombre (una vez por sesión; se omite con "reducir movimiento").
+- Fondo con grano y luz suave animada solo con CSS, titular que se revela por líneas, footer con el nombre en tipografía grande.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Estructura
+```
+src/
+  app/
+    layout.tsx          Fuentes, metadatos SEO, Open Graph y datos estructurados (schema.org)
+    page.tsx            Home: Inicio, Servicios, Sobre mí, Contacto
+    privacidad/         Política de privacidad (Ley 25.326)
+    api/contact/        Envío del formulario (validación, honeypot, límite por IP, SMTP)
+    robots.ts, sitemap.ts
+  components/           Header (menú móvil), Hero, Practice (áreas desplegables), About,
+                        Contact + ContactForm, Footer, WhatsAppFloat, RevealObserver
+  content/site.ts       TODOS los textos y datos de contacto. Completar acá lo pendiente.
+  lib/contact-schema.ts Validaciones compartidas (cliente y servidor)
+public/img, og.jpg      Retrato y la imagen para compartir en redes
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Datos pendientes (no se inventó nada)
+En `src/content/site.ts`, los campos en `null`:
+- Dirección del estudio y horario. (Email cargado: hola@marianoluciani.com, a confirmar.)
+- Tomo y folio de matrícula, formación académica y trayectoria.
+- Dominio definitivo (`NEXT_PUBLIC_SITE_URL`).
+- Retrato en alta resolución (el actual sale de una captura de pantalla y es chico).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Con `NEXT_PUBLIC_SHOW_PENDING=1` el sitio muestra una etiqueta "Pendiente" en cada dato faltante. En producción se ocultan.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Desarrollo
+```bash
+npm install
+cp .env.example .env.local   # completar
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # producción
+```
 
-## Learn More
+## Formulario de contacto
+Envía por SMTP (por ejemplo, la casilla de Hostinger: `smtp.hostinger.com`, puerto 465).
+Configurar `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO_EMAIL`.
+Sin esa configuración, el formulario responde que todavía no está habilitado y ofrece WhatsApp.
+Antispam: campo trampa oculto, tiempo mínimo de 3 s y máximo 5 envíos cada 10 minutos por IP.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Publicación
+Es una app Node.js: se puede publicar en Hostinger (Node.js), Vercel o similar.
+Variables de entorno: ver `.env.example`.
