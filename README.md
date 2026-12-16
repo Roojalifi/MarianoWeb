@@ -11,6 +11,24 @@ Next.js 15 (App Router) · TypeScript · Tailwind CSS 4.
 - Intro animada con el nombre (una vez por sesión; se omite con "reducir movimiento").
 - Fondo con grano y luz suave animada solo con CSS, titular que se revela por líneas, footer con el nombre en tipografía grande.
 
+## Propuesta 2 (alternativa editorial) — `/propuesta-2/`
+
+Segunda propuesta visual, independiente de la versión actual. La página principal (`/`) no cambia.
+- Ver en GitHub Pages: https://roojalifi.github.io/MarianoWeb/propuesta-2/
+- Paleta: verde petróleo #263B39, marfil #F3F0E8, piedra #B5A795, cobre #986D58 (solo detalles), carbón #292B29.
+- Tipografías: **Newsreader** (titulares, nombre, frases) y **Manrope** (navegación, textos, botones, formulario).
+- Portada de presentación a pantalla completa con la foto original. Se muestra en cada carga, se ingresa con el botón,
+  la rueda, deslizando o con el teclado, y vuelve a abrirse desde el logo o "Ver portada" en el pie. Si se llega con un ancla (`/propuesta-2/#contacto`), se saltea.
+- Mismos textos, foto, áreas, formulario (email o WhatsApp según el hosting) y enlaces que la versión actual. Los datos salen de `src/content/site.ts`.
+- Animaciones solo con CSS (sin librerías extra); con "reducir movimiento" activado se desactivan.
+- Mientras sea una propuesta tiene `noindex` para no competir con la principal en Google.
+
+Archivos: `src/app/(propuesta-2)/propuesta-2/` (layout, página y estilos) y `src/components/propuesta-2/`.
+La versión actual vive en `src/app/(actual)/` (solo se movió de carpeta para que cada versión tenga su propio layout; su código no cambió).
+
+**Para elegir la propuesta 2 como sitio principal:** mover `page.tsx`, `layout.tsx` y `propuesta.css` de `(propuesta-2)/propuesta-2/`
+a la raíz de `(propuesta-2)/`, cambiar `robots` a `index: true` y borrar la carpeta `(actual)` (queda en el historial de Git).
+
 ## Estructura
 ```
 src/
