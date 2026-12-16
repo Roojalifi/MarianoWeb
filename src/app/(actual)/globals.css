@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* La propuesta 2 tiene su propia hoja de estilos */
+@source not "../../components/propuesta-2";
+@source not "../(propuesta-2)";
 
 @theme {
   --color-cream: #f8f5ef;
